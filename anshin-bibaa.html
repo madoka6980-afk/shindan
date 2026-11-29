@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楽しみ枠の決め方シート</title>
+<style>
+:root{
+  /* 診断ページと同じ色。1列のカードに、スマホでそのまま書き込める形 */
+  --paper:#F5FBF8;--white:#fff;--soft:#E3F3EE;--line:#C4E0D8;--navy:#0F4A40;--ink:#17332D;--sub:#44605A;--green:#008E78;--accent:#C25E0C;
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:500;font-size:17px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:16px}
+header{display:grid;gap:8px}
+.who{justify-self:start;font-size:14px;font-weight:700;color:var(--sub);background:var(--soft);border-radius:999px;padding:4px 14px}
+.animal{width:104px;height:104px;display:block;margin-top:6px}
+.mini{width:44px;height:44px;margin-left:auto;flex:none;align-self:center}
+.move{transform-box:fill-box;transform-origin:50% 100%;animation:move 2s ease-in-out infinite}
+@keyframes move{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-9px)}40%{transform:translateY(0)}47%{transform:translateY(-3px)}}
+section:nth-of-type(2n) .mini .move{animation-delay:-.8s}
+section:nth-of-type(3n) .mini .move{animation-delay:-1.6s}
+.eyebrow{margin:8px 0 0;font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+h1{margin:0;font-size:27px;line-height:1.4;color:var(--navy);font-weight:900;text-wrap:balance}
+.lead{margin:0;color:var(--sub)}
+section{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:20px 18px;display:grid;gap:14px}
+h2{margin:0;font-size:20px;line-height:1.5;color:var(--navy);display:flex;gap:10px;align-items:baseline;text-wrap:balance}
+h2 .n{color:var(--green);font-variant-numeric:tabular-nums;flex:none}
+.hint{margin:0;font-size:15px;color:var(--sub)}
+label.f{display:grid;gap:6px;font-weight:700;color:var(--navy)}
+input[type=text],textarea{font:inherit;font-weight:500;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.checks{display:grid;gap:8px}
+label.c{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--soft);border-radius:10px;cursor:pointer;line-height:1.6}
+label.c input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);flex:none}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+.btn{font:inherit;font-size:18px;font-weight:900;color:#fff;background:var(--green);border:0;border-radius:12px;padding:16px;cursor:pointer}
+.btn2{font:inherit;font-size:15px;font-weight:700;color:var(--sub);background:none;border:0;padding:6px;cursor:pointer;text-decoration:underline;justify-self:center}
+.msg{margin:0;min-height:1.8em;text-align:center;font-size:15px;color:var(--navy)}
+.mado{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.mado svg{width:70px;height:79px;flex:none;animation:sway 3s ease-in-out infinite;transform-origin:50% 100%}
+.mado p{margin:0 0 22px;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px;font-weight:700;color:var(--navy);line-height:1.5}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+footer{font-size:14px;color:var(--sub);display:grid;gap:4px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.move,.mado svg{animation:none}}
+</style>
+</head>
+<body data-key="shiryo-anshin-bibaa">
+<div class="wrap">
+  <header>
+    <span class="who">杉浦円｜一円も無駄にできない時代だからこそ</span>
+    <svg class="animal" viewBox="0 0 200 200" role="img" aria-label="小枝を持ったビーバーのイラスト">
+      <defs><symbol id="pic" viewBox="0 0 200 200">
+    <g>
+      <g><ellipse cx="152" cy="160" rx="28" ry="14" transform="rotate(-24 152 160)" fill="#8C6748"/><path d="M140 152l16 14M150 146l14 14M160 144l8 10" stroke="#6E5038" stroke-width="2.5" fill="none"/></g>
+      <ellipse cx="80" cy="180" rx="15" ry="7" fill="#C9976A"/><ellipse cx="120" cy="180" rx="15" ry="7" fill="#C9976A"/>
+      <ellipse cx="100" cy="140" rx="46" ry="40" fill="#C9976A"/>
+      <ellipse cx="100" cy="148" rx="28" ry="26" fill="#F1DEC6" stroke="none"/>
+      <circle cx="68" cy="50" r="11" fill="#C9976A"/><circle cx="132" cy="50" r="11" fill="#C9976A"/>
+      <circle cx="100" cy="82" r="40" fill="#C9976A"/>
+      <ellipse cx="100" cy="98" rx="21" ry="15" fill="#F1DEC6"/>
+      <ellipse cx="100" cy="89" rx="7" ry="5" fill="#3A3A3A" stroke="none"/>
+      <rect x="93" y="102" width="14" height="12" rx="2" fill="#fff" stroke-width="3"/><path d="M100 102v12" stroke-width="2.5"/>
+      <circle cx="83" cy="74" r="5.5" fill="#3A3A3A" stroke="none"/><circle cx="117" cy="74" r="5.5" fill="#3A3A3A" stroke="none"/>
+      <circle cx="81.5" cy="72" r="2" fill="#fff" stroke="none"/><circle cx="115.5" cy="72" r="2" fill="#fff" stroke="none"/>
+      <ellipse cx="71" cy="92" rx="8" ry="5" fill="#F4C6BE" stroke="none"/><ellipse cx="129" cy="92" rx="8" ry="5" fill="#F4C6BE" stroke="none"/>
+      <path d="M66 128H136" stroke="#8C6748" stroke-width="7"/>
+      <path d="M128 128q10-16 22-12q-6 14-22 12z" fill="#7BC47F" stroke-width="3"/>
+      <ellipse cx="78" cy="128" rx="9" ry="7" fill="#C9976A"/><ellipse cx="122" cy="128" rx="9" ry="7" fill="#C9976A"/>
+    </g>
+      </symbol></defs>
+      <circle cx="100" cy="100" r="97" fill="#E3F3EE"/>
+      <g class="move"><use href="#pic"/></g>
+    </svg>
+    <p class="eyebrow">ビーバータイプ（先を見て、コツコツ準備）の方へ</p>
+    <h1>楽しみ枠の決め方シート</h1>
+    <p class="lead">目標を決めて、少しずつ積み重ねられるのが、このタイプの強みです。備えと同じように「今の楽しみに使ってよい額」も先に決めておくと、準備と楽しみの両方が続けやすくなります。</p>
+  </header>
+
+  <section>
+    <h2><span class="n">1</span>今、楽しみたいこと<svg class="mini" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="move"><use href="#pic"/></g></svg></h2>
+    <p class="hint">やりたいこと・ほしいものを、3つまで。小さなことで大丈夫です。</p>
+    <label class="f">1つ目<input type="text" id="a_w1" data-f="楽しみたいこと1" placeholder="例：月に一度の外食"></label>
+    <label class="f">2つ目<input type="text" id="a_w2" data-f="楽しみたいこと2" placeholder="例：趣味の道具を買う"></label>
+    <label class="f">3つ目<input type="text" id="a_w3" data-f="楽しみたいこと3" placeholder="例：年に一度の旅行"></label>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>楽しみ枠を決める<svg class="mini" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="move"><use href="#pic"/></g></svg></h2>
+    <div class="row">
+      <label class="f">1か月の楽しみ枠<input type="text" id="a_m" data-f="1か月の楽しみ枠" placeholder="例：〇円"></label>
+      <label class="f">年に一度の楽しみ枠<input type="text" id="a_y" data-f="年に一度の楽しみ枠" placeholder="例：〇円"></label>
+    </div>
+    <div class="checks">
+      <label class="c"><input type="checkbox" id="a_c1" data-f="備えの分を先に分けてから、楽しみ枠を決めた"><span>備えの分を先に分けてから、楽しみ枠を決めた</span></label>
+      <label class="c"><input type="checkbox" id="a_c2" data-f="楽しみ枠のお金の置き場所（財布・別の口座など）を決めた"><span>楽しみ枠のお金の置き場所（財布・別の口座など）を決めた</span></label>
+      <label class="c"><input type="checkbox" id="a_c3" data-f="枠の中なら、使い切っても気にしないと決めた"><span>枠の中なら、使い切っても気にしないと決めた</span></label>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>使ってみて、ふり返る<svg class="mini" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="move"><use href="#pic"/></g></svg></h2>
+    <div class="checks">
+      <label class="c"><input type="checkbox" id="a_c4" data-f="楽しみ枠を、実際に使った"><span>楽しみ枠を、実際に使った</span></label>
+      <label class="c"><input type="checkbox" id="a_c5" data-f="使ったあとも、備えの計画は続けられている"><span>使ったあとも、備えの計画は続けられている</span></label>
+    </div>
+    <label class="f">使ってよかったこと・気づいたこと<textarea id="a_n1" data-f="使ってよかったこと・気づいたこと"></textarea></label>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>次に見直す日<svg class="mini" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="move"><use href="#pic"/></g></svg></h2>
+    <label class="f">楽しみ枠を見直す日<input type="text" id="a_next" data-f="楽しみ枠を見直す日" placeholder="例：3か月後の最初の日曜"></label>
+  </section>
+
+  <section>
+    <button class="btn" id="copy" type="button">書いた内容をコピーする</button>
+    <p class="msg" id="copymsg" role="status"></p>
+    <p class="hint">コピーした文は、LINEなどに貼り付けて、ご家族に送ったり、自分用のメモに残したりできます。書いた内容はこの端末のブラウザの中だけに残り、どこにも送信されません（ブラウザの設定によっては消えることがあります）。</p>
+    <button class="btn2" id="clear" type="button">書いた内容を消す</button>
+  </section>
+
+  <div class="mado">
+    <svg viewBox="40 30 230 260" aria-hidden="true" fill="none" stroke="#3A3A3A" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-width="7">
+        <path d="M80 196Q60 200 58 218M224 190Q244 196 246 214"/>
+        <ellipse cx="124" cy="266" rx="20" ry="9" fill="#fff"/>
+        <ellipse cx="180" cy="266" rx="20" ry="9" fill="#fff"/>
+        <path d="M92 118C84 72 128 52 158 55C208 60 231 96 226 148C236 196 224 252 168 259C118 265 80 246 77 200C75 170 94 150 92 118Z" fill="#fff"/>
+        <path d="M103 90C80 94 70 128 83 146C96 140 104 118 113 99Z" fill="#fff"/>
+        <path d="M206 84C230 88 241 121 228 139C215 132 206 110 199 93Z" fill="#fff"/>
+        <ellipse cx="104" cy="160" rx="11" ry="6" fill="#F4C6BE" stroke="none"/>
+        <ellipse cx="212" cy="156" rx="11" ry="6" fill="#F4C6BE" stroke="none"/>
+        <path d="M82 170Q140 182 196 206" stroke="#2F6FC4" stroke-width="8"/>
+        <rect x="180" y="198" width="54" height="44" rx="12" fill="#E2ECF8" stroke-width="5"/>
+        <path d="M182 214H232" stroke-width="4"/>
+        <path d="M197 228C194 220 202 216 208 217C215 218 220 222 218 229C216 236 206 238 201 235C198 233 198 231 197 228Z" fill="#fff" stroke-width="3"/>
+        <circle cx="208" cy="227" r="5" fill="#F2C230" stroke="none"/>
+      </g>
+      <g stroke-width="4.5"><ellipse cx="130" cy="122" rx="20" ry="22" fill="#fff"/><ellipse cx="188" cy="119" rx="18" ry="20" fill="#fff"/></g>
+      <circle cx="126" cy="124" r="6.5" fill="#3A3A3A" stroke="none"/><circle cx="193" cy="121" r="6" fill="#3A3A3A" stroke="none"/>
+      <circle cx="124" cy="121" r="2" fill="#fff" stroke="none"/><circle cx="191" cy="118" r="2" fill="#fff" stroke="none"/>
+      <path d="M152 156Q159 160 166 156" stroke-width="4.5"/>
+    </svg>
+    <p>書けるところだけで、<br>大丈夫です。</p>
+  </div>
+
+  <footer>
+    <span>このシートは、ご自身やご家族でお金のことを見直すためのものです。特定の商品をおすすめするものではありません。</span>
+    <span>作成：杉浦円</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var KEY=document.body.getAttribute('data-key');
+  var els=[].slice.call(document.querySelectorAll('[data-f]'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  function save(){
+    var o={};
+    els.forEach(function(el){o[el.id]=(el.type==='checkbox')?el.checked:el.value;});
+    try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
+  }
+  els.forEach(function(el){
+    var v=saved[el.id];
+    if(v!==undefined){ if(el.type==='checkbox'){el.checked=!!v;} else {el.value=v;} }
+    el.addEventListener('input',save); el.addEventListener('change',save);
+  });
+  var msg=document.getElementById('copymsg');
+  document.getElementById('copy').addEventListener('click',function(){
+    var lines=['【'+document.title+'】'];
+    els.forEach(function(el){
+      var label=el.getAttribute('data-f');
+      if(el.type==='checkbox'){ lines.push((el.checked?'☑ ':'☐ ')+label); }
+      else if(el.value.trim()){ lines.push('■'+label+'\n'+el.value.trim()); }
+    });
+    var text=lines.join('\n');
+    function fail(){ msg.textContent='コピーできませんでした。書いた欄を長押しして、文字を選んでコピーしてください。'; }
+    try{
+      if(!navigator.clipboard){ fail(); return; }
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent='コピーしました。LINEなどに貼り付けて送れます。'; },fail);
+    }catch(e){ fail(); }
+  });
+  var clearBtn=document.getElementById('clear'), armed=false;
+  clearBtn.addEventListener('click',function(){
+    if(!armed){ armed=true; clearBtn.textContent='もう一度押すと、書いた内容がすべて消えます'; return; }
+    els.forEach(function(el){ if(el.type==='checkbox'){el.checked=false;} else {el.value='';} });
+    save(); armed=false; clearBtn.textContent='書いた内容を消す'; msg.textContent='書いた内容を消しました。';
+  });
+})();
+</script>
+</body>
+</html>
