@@ -68,8 +68,10 @@ var TYPES = {
    短縮URLは使わない。LINEが使えない人は mailto:あなたのメール でも可。   */
 var LINE = {
   button: "このタイプの方向けの1枚を、LINEで受け取る",
-  url:    "https://line.me/R/ti/p/@874zlqng",
-  note:   "登録しても、こちらから売り込みの連絡はしません。この診断は、お金との付き合い方のくせを見るもので、良し悪しや点数を決めるものではありません。"
+  url:    "https://lin.ee/pmBQmO2",
+  id:     "@874zlqng",          // ボタンで追加できないとき用のID
+  qr:     "line-qr.png",        // ボタンで追加できないとき用のQRコード画像
+  note:  "登録しても、こちらから売り込みの連絡はしません。この診断は、お金との付き合い方のくせを見るもので、良し悪しや点数を決めるものではありません。"
 };
 
 /* ===================== ここから下は触らない ===================== */
@@ -100,6 +102,16 @@ h1{font-size:28px;line-height:1.4;color:var(--navy);margin:14px 0 8px;font-weigh
 .btn{display:block;text-align:center;font-size:19px;font-weight:900;color:#fff;background:#06C755;border-radius:14px;padding:18px 16px;text-decoration:none;line-height:1.4}
 .btn:hover{filter:brightness(1.05)}
 .note{font-size:16px;color:var(--sub);text-align:center;margin:12px 0 0}
+.kw{font-size:17px;font-weight:700;color:var(--navy);background:var(--gold-l);border-radius:12px;padding:12px 14px;margin:12px 0 0;line-height:1.6}
+.kw strong{font-size:20px;color:var(--navy)}
+.help{margin:16px 0 0;padding:14px 16px;border:2px dashed var(--line);border-radius:14px;display:grid;gap:10px}
+.help p,.help li{font-size:16px;line-height:1.7;margin:0}
+.help-warn{font-weight:700;color:#B4540A}
+.help-t{font-weight:700;color:var(--navy)}
+.help ol{margin:0;padding-left:1.3em;display:grid;gap:6px;color:var(--ink)}
+.help img{justify-self:center;width:160px;height:160px;display:block}
+.copy{font:inherit;font-size:14px;font-weight:700;color:var(--navy);background:var(--soft);border:2px solid var(--line);border-radius:8px;padding:2px 10px;margin-left:4px;cursor:pointer}
+.help-msg{min-height:1.5em;text-align:center;color:var(--navy)}
 .dis{font-size:16px;color:var(--sub);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .start{font:inherit;display:block;width:100%;font-size:21px;font-weight:900;color:#fff;background:var(--green);border:0;border-radius:14px;padding:18px;cursor:pointer}
 footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
@@ -203,7 +215,18 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     <p class="type-o" id="rOne"></p>
     <p class="type-t" id="rText"></p>
     <a class="btn" id="rBtn" href="#" target="_blank" rel="noopener"></a>
+    <p class="kw">友だち追加のあと、トークに合言葉「<strong id="rKw"></strong>」を送ってください。あなたのタイプのシートのリンクが届きます。</p>
     <p class="note" id="rNote"></p>
+    <div class="help">
+      <p class="help-warn" id="inLine" hidden>LINEアプリの中でこのページを開いているため、上のボタンでは友だち追加できないことがあります。</p>
+      <p class="help-t">ボタンで追加できないときは、次のどちらかで追加できます。</p>
+      <ol>
+        <li>下のQRコードを長押しして画像を保存し、LINEの「QRコードリーダー」の画像ボタンから読み込む</li>
+        <li>LINEの「友だち追加」→「検索」→「ID」で <strong id="lineId"></strong> を検索する <button class="copy" id="copyId" type="button">IDをコピー</button></li>
+      </ol>
+      <img id="lineQr" alt="友だち追加用のQRコード" width="160" height="160">
+      <p class="help-msg" id="copyMsg" role="status"></p>
+    </div>
     <p class="dis">この結果は、答えから見た傾向です。診断や断定ではありません。特定の商品をおすすめするものでもありません。</p>
     <div class="mado mado-end">
       <svg viewBox="40 30 230 260" aria-hidden="true" fill="none" stroke="var(--k)" stroke-linecap="round" stroke-linejoin="round">
@@ -325,6 +348,14 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
   $('who').textContent=OWNER.name+'｜'+OWNER.title;
   $('ttl').textContent=OWNER.pageTitle;
   $('fName').textContent=OWNER.name;
+  $('lineId').textContent=LINE.id||'';
+  $('lineQr').src=LINE.qr||'';
+  $('inLine').hidden=!/\bLine\//i.test(navigator.userAgent);
+  $('copyId').onclick=function(){
+    var m=$('copyMsg');
+    function fail(){ m.textContent='コピーできませんでした。IDは '+LINE.id+' です。'; }
+    try{ if(!navigator.clipboard){fail();return;} navigator.clipboard.writeText(LINE.id).then(function(){ m.textContent='IDをコピーしました。LINEのID検索に貼り付けてください。'; },fail); }catch(e){ fail(); }
+  };
   ['A','B','C','D'].forEach(function(k){ var s=document.createElement('span'); s.className='art'; s.appendChild(document.querySelector('#art [data-t="'+k+'"]').cloneNode(true)); $('teaser').appendChild(s); });
   var i=0,ans=[];
   function show(n){ ['intro','quiz','result'].forEach(function(k){$(k).hidden=(k!==n)}); window.scrollTo(0,0); }
@@ -350,7 +381,7 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     var T=TYPES[best];
     var ra=$('rArt'); ra.innerHTML=''; ra.appendChild(document.querySelector('#art [data-t="'+best+'"]').cloneNode(true));
     $('rName').textContent=T.name; $('rOne').textContent=T.one; $('rText').textContent=T.text;
-    $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent=LINE.note;
+    $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent=LINE.note; $('rKw').textContent=T.name.replace(/タイプ$/,'');
     show('result');
   }
   $('startBtn').onclick=function(){i=0;ans=[];render();show('quiz')};
