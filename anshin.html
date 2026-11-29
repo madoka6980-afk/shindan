@@ -70,6 +70,7 @@ var LINE = {
   button: "このタイプの方向けの1枚を、LINEで受け取る",
   url:    "https://lin.ee/pmBQmO2",
   id:     "@874zlqng",          // ボタンで追加できないとき用のID
+  fpId:   "@969gzseq",          // リンクの末尾が ?line=fp のときは、このアカウントのトークに合言葉を送る形にする
   qr:     "line-qr.png",        // ボタンで追加できないとき用のQRコード画像
   note:  "登録しても、こちらから売り込みの連絡はしません。この診断は、お金との付き合い方のくせを見るもので、良し悪しや点数を決めるものではありません。"
 };
@@ -215,9 +216,10 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     <p class="type-o" id="rOne"></p>
     <p class="type-t" id="rText"></p>
     <a class="btn" id="rBtn" href="#" target="_blank" rel="noopener"></a>
-    <p class="kw">友だち追加のあと、トークに合言葉「<strong id="rKw"></strong>」を送ってください。あなたのタイプのシートのリンクが届きます。</p>
+    <p class="kw" id="kwAdd">友だち追加のあと、トークに合言葉「<strong id="rKw"></strong>」を送ってください。あなたのタイプのシートのリンクが届きます。</p>
+    <p class="kw" id="kwFp" hidden>上のボタンを押すとLINEのトークが開き、合言葉「<strong id="rKw2"></strong>」が入ります。そのまま送信してください。あなたのタイプのシートのリンクが届きます。</p>
     <p class="note" id="rNote"></p>
-    <div class="help">
+    <div class="help" id="help">
       <p class="help-warn" id="inLine" hidden>LINEアプリの中でこのページを開いているため、上のボタンでは友だち追加できないことがあります。</p>
       <p class="help-t">ボタンで追加できないときは、次のどちらかで追加できます。</p>
       <ol>
@@ -382,6 +384,14 @@ footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
     var ra=$('rArt'); ra.innerHTML=''; ra.appendChild(document.querySelector('#art [data-t="'+best+'"]').cloneNode(true));
     $('rName').textContent=T.name; $('rOne').textContent=T.one; $('rText').textContent=T.text;
     $('rBtn').textContent=LINE.button; $('rBtn').href=LINE.url; $('rNote').textContent=LINE.note; $('rKw').textContent=T.name.replace(/タイプ$/,'');
+    /* リッチメニューから ?line=fp で開いた人は、すでに友だちなので、トークに合言葉を送る形にする */
+    if(/[?&]line=fp\b/.test(location.search) && LINE.fpId){
+      var kw=T.name.replace(/タイプ$/,'');
+      $('rBtn').textContent='合言葉「'+kw+'」をLINEで送る';
+      $('rBtn').href='https://line.me/R/oaMessage/'+LINE.fpId+'/?'+encodeURIComponent(kw);
+      $('rKw2').textContent=kw; $('kwAdd').hidden=true; $('kwFp').hidden=false; $('help').hidden=true;
+      $('rNote').textContent=LINE.note.replace(/^登録しても、こちらから売り込みの連絡はしません。/,'');
+    }
     show('result');
   }
   $('startBtn').onclick=function(){i=0;ans=[];render();show('quiz')};
